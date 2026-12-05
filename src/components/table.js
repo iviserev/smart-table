@@ -17,7 +17,25 @@ export function initTable(settings, onAction) {
 
     const render = (data) => {
         // @todo: #1.1 — преобразовать данные в массив строк на основе шаблона rowTemplate
-        const nextRows = [];
+        const nextRows = data.map( (item) => {
+            // return console.log(data[i])
+            const row = cloneTemplate(rowTemplate)
+            const elements = row.elements
+            // elements.date.textContent = item.date
+            // elements.customer.textContent = item.customer
+            // elements.seller.textContent = item.seller
+            // elements.total.textContent = item.total
+            Object.keys(item).forEach(key => {
+                const el = elements[key]
+                if (key in elements) {
+                    if (el.tagName === "INPUT" || el.tagName === "SELECT"){
+                        el.value = item[key]
+                    } else { el.textContent = item[key] }
+                }
+            })
+            const container = row.container
+            return container;
+        });
         root.elements.rows.replaceChildren(...nextRows);
     }
 
